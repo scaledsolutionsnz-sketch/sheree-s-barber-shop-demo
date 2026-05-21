@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheree's Barber Shop | Motueka, Nelson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1c1a17;
+      --primary-light: #272420;
+      --accent: #c9a84c;
+      --accent-light: #e8c97a;
+      --accent-dark: #a88630;
+      --off-white: #f7f5f0;
+      --warm-white: #faf9f6;
+      --text-dark: #1c1a17;
+      --text-muted: #7a7068;
+      --card-bg: #ffffff;
+      --border: rgba(201,168,76,0.18);
+      --shadow: 0 4px 24px rgba(28,26,23,0.09);
+      --shadow-lg: 0 16px 56px rgba(28,26,23,0.16);
+      --radius: 14px;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--off-white);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(28,26,23,0.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 32px rgba(0,0,0,0.28);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 70px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.2px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--primary) !important;
+      font-weight: 700 !important;
+      padding: 10px 22px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80');
+      background-size: cover;
+      background-position: center 20%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(28,26,23,0.88) 0%, rgba(28,26,23,0.60) 55%, rgba(28,26,23,0.35) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      width: 100%;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.05;
+      max-width: 680px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      max-width: 500px;
+      margin-bottom: 42px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 15px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.38);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 15px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.38);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(201,168,76,0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 48px;
+      right: 48px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 20px 28px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+    .hero-badge-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .hero-badge-text { font-size: 0.78rem; color: rgba(255,255,255,0.65); letter-spacing: 0.3px; }
+    @media (max-width: 600px) { .hero-badge { display: none; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 32px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--primary); position: relative; overflow: hidden; }
+    .services::before {
+      content: '';
+      position: absolute;
+      top: -50px; left: 0; right: 0;
+      height: 70px;
+      background: var(--off-white);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+    .services .section-heading { color: #fff; }
+    .services .section-sub { color: rgba(255,255,255,0.55); }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 860px) { .services-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card {
+      background: var(--primary-light);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: var(--radius);
+      padding: 34px 26px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .service-card.visible { opacity: 1; transform: translateY(0); }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.28);
+      border-color: rgba(201,168,76,0.38);
+    }
+    .service-price {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.88rem; color: rgba(255,255,255,0.58); line-height: 1.7; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--warm-white); overflow: hidden; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .about-text-first { order: -1; }
+    @media (max-width: 860px) { .about-text-first { order: 0; } }
+    .about-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .about-image:hover img { transform: scale(1.04); }
+    .about-image-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .about-points { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .about-point {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateX(-24px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+    .about-point.visible { opacity: 1; transform: translateX(0); }
+    .about-point-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background: rgba(201,168,76,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .about-point h4 { font-family: var(--font-display); font-weight: 700; font-size: 0.97rem; margin-bottom: 4px; }
+    .about-point p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--primary); padding: 96px 0; }
+    .gallery-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .gallery-header { margin-bottom: 48px; }
+    .gallery-header .section-heading { color: #fff; }
+    .gallery-header .section-sub { color: rgba(255,255,255,0.55); }
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 640px) { .gallery-masonry { grid-template-columns: repeat(2,1fr); } }
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 240px;
+      position: relative;
+    }
+    .gallery-item:first-child { height: 300px; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--off-white); }
+    .reviews-header { text-align: center; margin-bottom: 56px; }
+    .reviews-header .section-sub { margin: 0 auto; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 860px) { .reviews-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+    .review-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.06);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+    }
+    .review-card.visible { opacity: 1; transform: translateY(0); }
+    .review-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 14px; }
+    .review-text { font-size: 0.91rem; color: var(--text-dark); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .review-name { font-weight: 600; font-size: 0.88rem; }
+    .review-date { font-size: 0.76rem; color: var(--text-muted); }
+    .google-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--primary); position: relative; overflow: hidden; }
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: -50px; left: 0; right: 0;
+      height: 70px;
+      background: var(--off-white);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .contact-info .section-heading { color: #fff; }
+    .contact-info .section-sub { color: rgba(255,255,255,0.6); }
+    .contact-details { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+    .contact-detail { display: flex; gap: 16px; align-items: center; }
+    .contact-detail-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: rgba(201,168,76,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .contact-detail-text { font-size: 0.88rem; color: rgba(255,255,255,0.72); }
+    .contact-detail-text strong { display: block; color: #fff; font-size: 0.83rem; margin-bottom: 2px; }
+    .contact-form-wrap {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 42px 38px;
+    }
+    @media (max-width: 500px) { .contact-form-wrap { padding: 26px 20px; } }
+    .contact-form-wrap h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 26px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.79rem; font-weight: 500; color: rgba(255,255,255,0.6); letter-spacing: 0.3px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.09);
+    }
+    .form-group select option { background: var(--primary); color: #fff; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 4px;
+    }
+    .form-submit:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background: #111009; padding: 48px 32px; text-align: center; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: #fff; margin-bottom: 12px; }
+    .footer-logo span { color: var(--accent); }
+    .footer-tagline { font-size: 0.87rem; color: rgba(255,255,255,0.42); margin-bottom: 26px; }
+    .footer-links { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-bottom: 26px; }
+    .footer-links a { font-size: 0.84rem; color: rgba(255,255,255,0.52); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-size: 0.76rem; color: rgba(255,255,255,0.28); border-top: 1px solid rgba(255,255,255,0.07); padding-top: 22px; }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Sheree's <span>Barber Shop</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact" class="nav-cta">Book Now</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Motueka, Nelson / Tasman</span>
+      <h1>Sharp Cuts.<br><em>Every Time.</em></h1>
+      <p>Sheree's Barber Shop is Motueka's go-to for quality cuts, clean fades, and classic barbering — with a friendly, relaxed atmosphere you'll keep coming back to.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Book an Appointment</a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">5★</div>
+      <div class="hero-badge-text">Google Rated</div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <span class="section-tag">What We Offer</span>
+          <h2 class="section-heading">Services &amp; Pricing</h2>
+        </div>
+        <p class="section-sub" style="color:rgba(255,255,255,0.55)">From classic cuts to precision fades, we've got every style covered. Walk-ins welcome, or book ahead to lock in your time.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-price">From $30</div>
+          <h3>Classic Haircut</h3>
+          <p>A clean, timeless cut shaped and styled to suit your face and hair type. Includes wash, cut, and dry.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-price">From $35</div>
+          <h3>Skin Fade</h3>
+          <p>A precise, blended skin fade from zero up — smooth gradient, tight lines, done right every time.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-price">From $45</div>
+          <h3>Cut &amp; Beard Trim</h3>
+          <p>Haircut combined with a full beard shape and trim — scissor or clipper finish, styled and clean.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-price">From $25</div>
+          <h3>Kids' Cut</h3>
+          <p>Patient, friendly cuts for boys of all ages. We take our time to make sure every kid leaves happy.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-price">From $20</div>
+          <h3>Beard Trim &amp; Shape</h3>
+          <p>Tidy up, shape, and define your beard. Straight razor edging available for a sharp, clean finish.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-price">From $55</div>
+          <h3>Full Grooming Package</h3>
+          <p>The full works — haircut, beard, hot towel, and facial treatment for when you want to look your absolute best.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="section-tag">About Sheree</span>
+          <h2 class="section-heading">Motueka's Favourite Barber</h2>
+          <p class="section-sub">Sheree has built a loyal following in Motueka by doing what she loves — giving quality cuts in a relaxed, welcoming environment. Whether you're after a quick tidy or a full transformation, you're in good hands.</p>
+          <div class="about-points">
+            <div class="about-point">
+              <div class="about-point-icon">✂️</div>
+              <div>
+                <h4>Experienced & Skilled</h4>
+                <p>Years of barbering experience means Sheree knows hair — every texture, every style, every fade.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">😊</div>
+              <div>
+                <h4>Friendly & Relaxed Vibe</h4>
+                <p>No pretension, no rush. Come in, have a yarn, leave looking great. It's that simple.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">📍</div>
+              <div>
+                <h4>Locally Loved in Motueka</h4>
+                <p>Proudly serving Motueka and the Nelson/Tasman region. A familiar face and a trusted name in town.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image fade-up">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1200&q=80" alt="Sheree's Barber Shop interior Motueka" />
+          <div class="about-image-badge">Motueka, NZ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-inner">
+      <div class="gallery-header fade-up">
+        <span class="section-tag">Our Work</span>
+        <h2 class="section-heading">Fresh Cuts &amp; Clean Fades</h2>
+        <p class="section-sub">A glimpse at some of the styles coming out of the shop.</p>
+      </div>
+      <div class="gallery-masonry">
+        <div class="gallery-item fade-up">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80" alt="Professional barber haircut" />
+        </div>
+        <div class="gallery-item fade-up stagger-1">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80" alt="Clean fade barbershop" />
+        </div>
+        <div class="gallery-item fade-up stagger-2">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80" alt="Barber cut and style" />
+        </div>
+        <div class="gallery-item fade-up stagger-3">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80" alt="Beard trim and grooming" />
+        </div>
+        <div class="gallery-item fade-up stagger-4">
+          <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?w=800&q=80" alt="Barbershop tools and setup" />
+        </div>
+        <div class="gallery-item fade-up stagger-5">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80" alt="Haircut result front view" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-header fade-up">
+        <span class="section-tag">Happy Clients</span>
+        <h2 class="section-heading">What People Are Saying</h2>
+        <p class="section-sub">Regulars and new clients alike — here's what the Motueka community has to say about Sheree's.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Best barber in Motueka, hands down. Sheree always nails exactly what I'm after — great fade, no fuss. Been coming here for two years and wouldn't go anywhere else."</p>
+          <div class="review-author">
+            <div class="review-avatar">JT</div>
+            <div>
+              <div class="review-name">Jake Tanner</div>
+              <div class="review-date">3 weeks ago</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Took my two boys in and Sheree was patient and brilliant with them both. They came out looking so sharp — and they actually enjoyed getting their hair cut for once!"</p>
+          <div class="review-author">
+            <div class="review-avatar">RM</div>
+            <div>
+              <div class="review-name">Rachel McAulay</div>
+              <div class="review-date">1 month ago</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Love the vibe in this shop. Sheree's super talented and really listens to what you want. Walked out with exactly the cut I asked for. Will 100% be coming back."</p>
+          <div class="review-author">
+            <div class="review-avatar">CP</div>
+            <div>
+              <div class="review-name">Connor Parata</div>
+              <div class="review-date">2 months ago</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Book In</span>
+          <h2 class="section-heading" style="color:#fff">Get in Touch</h2>
+          <p class="section-sub" style="color:rgba(255,255,255,0.6)">Ready for a fresh cut? Get in touch to book an appointment or just walk in — we'll fit you in.</p>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📞</div>
+              <div class="contact-detail-text">
+                <strong>Phone</strong>
+                03 528 6652
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">✉️</div>
+              <div class="contact-detail-text">
+                <strong>Email</strong>
+                shereewhelan1992@gmail.com
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📍</div>
+              <div class="contact-detail-text">
+                <strong>Location</strong>
+                Motueka, Nelson / Tasman, NZ
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">🕐</div>
+              <div class="contact-detail-text">
+                <strong>Hours</strong>
+                Tue–Fri: 9am – 5:30pm · Sat: 9am – 2pm
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap fade-up">
+          <h3>Book an Appointment</h3>
+          <form action="https://api.staticforms.xyz/submit" method="post">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+            <input type="hidden" name="redirectTo" value="https://sheree-s-barber-shop-demo.vercel.app" />
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="firstName" placeholder="Sarah" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="lastName" placeholder="Wilson" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" name="phone" placeholder="027 XXX XXXX" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Service</label>
+              <select name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="Classic Haircut">Classic Haircut</option>
+                <option value="Skin Fade">Skin Fade</option>
+                <option value="Cut & Beard Trim">Cut &amp; Beard Trim</option>
+                <option value="Kids' Cut">Kids' Cut</option>
+                <option value="Beard Trim & Shape">Beard Trim &amp; Shape</option>
+                <option value="Full Grooming Package">Full Grooming Package</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Day / Any Notes</label>
+              <textarea name="message" placeholder="Let us know your preferred day or any style notes..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Book Now →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Sheree's <span>Barber Shop</span></div>
+      <p class="footer-tagline">Motueka, Nelson / Tasman · Quality Cuts · Relaxed Atmosphere</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Book</a>
+      </div>
+      <p class="footer-copy">© 2024 Sheree's Barber Shop. All rights reserved. · 03 528 6652 · shereewhelan1992@gmail.com</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up, .service-card, .review-card, .about-point').forEach(el => {
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.service-card').forEach((card, i) => {
+      card.style.transition = `opacity 0.5s ${i * 0.09}s, transform 0.5s ${i * 0.09}s, box-shadow 0.25s, border-color 0.25s`;
+    });
+
+    document.querySelectorAll('.review-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.12}s`;
+    });
+
+    document.querySelectorAll('.about-point').forEach((point, i) => {
+      point.style.transitionDelay = `${i * 0.15}s`;
+    });
+  </script>
+</body>
+</html>
